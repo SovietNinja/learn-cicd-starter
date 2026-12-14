@@ -17,6 +17,12 @@ jobs:
         uses: actions/setup-go@v6
         with:
           go-version: "1.27.1"
+          
+      - name: Install gosec
+        run: go install github.com/securego/gosec/v2/cmd/gosec@latest
+
+      - name: Run gosec
+        run: gosec ./...
 
       - name: Go version
         run: go test ./... -cover
@@ -36,12 +42,6 @@ jobs:
 
       - name: Install staticcheck
         run: go install honnef.co/go/tools/cmd/staticcheck@latest
-
-      - name: Install gosec
-        run: go install github.com/securego/gosec/v2/cmd/gosec@latest
-
-      - name: Run gosec
-        run: gosec ./...
       
       - name: Style check
         run: test -z $(go fmt ./...)
